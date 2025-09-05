@@ -9,14 +9,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/kafkaapp")
+@RequestMapping("/v1/kafkaapp")
 public class KafkaController {
 
     @Autowired
     Producer producer;
     @PostMapping(value = "/post")
-    public void senMessages(@RequestParam("msg") String msg){
-        producer.publishToTopic(msg);
+    public void senMessages(@RequestParam("msg") String message){
+        producer.publishToTopic(message);
     }
 
 
